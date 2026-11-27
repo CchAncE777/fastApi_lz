@@ -1,0 +1,4 @@
+username,mail,password,role,avatar
+Lol,tutamail@mail.com,03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4,admin,/static/avatars/fdfa7f6eeeb748deb1da66ab9f392aad.jpg
+Error,tutamail@mail.com,03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4,reader,/static/avatars/cf852c8be9de4b6fac4f5ca09832869d.jpg
+Egor,tutamail_qwonfi@mail.ru,ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f,reader,/static/avatars/1b5bd9315e3249bab2cd214fb52bf18b.jpg

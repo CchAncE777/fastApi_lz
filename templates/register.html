@@ -1,0 +1,237 @@
+<!-- register.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Регистрация — Vinyl Room</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', serif;
+    background: #1a1410;
+    background-image: radial-gradient(circle at 50% 50%, rgba(139, 69, 19, 0.2) 0%, transparent 70%);
+    color: #e8d9b8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: #0f0a07;
+    padding: 20px 50px;
+    border-bottom: 1px solid #3d2817;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo { font-size: 28px; color: #d4a574; letter-spacing: 3px; }
+  .logo span { color: #8b4513; font-style: italic; }
+  nav a { color: #e8d9b8; text-decoration: none; margin-left: 25px; }
+  nav a:hover { color: #d4a574; }
+  .container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .form-box {
+    background: linear-gradient(145deg, #2a1f15, #1a1410);
+    border: 1px solid #3d2817;
+    border-radius: 10px;
+    padding: 50px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  h1 {
+    color: #d4a574;
+    text-align: center;
+    margin-bottom: 10px;
+    font-style: italic;
+    font-size: 32px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #8b6f47;
+    margin-bottom: 30px;
+    font-style: italic;
+  }
+  .avatar-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  .avatar-preview {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b4513, #3d2817);
+    border: 2px solid #d4a574;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    color: #d4a574;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .file-label {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #0f0a07;
+    border: 1px dashed #d4a574;
+    border-radius: 5px;
+    color: #d4a574;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .file-label:hover { background: rgba(212, 165, 116, 0.1); }
+  input[type="file"] { display: none; }
+  label {
+    display: block;
+    color: #b89978;
+    margin-bottom: 8px;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  input[type="text"], input[type="email"], input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    background: #0f0a07;
+    border: 1px solid #3d2817;
+    border-radius: 5px;
+    color: #e8d9b8;
+    font-family: inherit;
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  input:focus { outline: none; border-color: #d4a574; }
+  .role-group { display: flex; gap: 15px; margin-bottom: 20px; }
+  .role-option {
+    flex: 1;
+    padding: 18px 15px;
+    background: #0f0a07;
+    border: 2px solid #3d2817;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .role-option:hover { border-color: #8b6f47; }
+  .role-option.active {
+    border-color: #d4a574;
+    background: linear-gradient(145deg, #3d2817, #2a1f15);
+    box-shadow: 0 0 20px rgba(212, 165, 116, 0.2);
+  }
+  .role-option .role-icon { font-size: 28px; margin-bottom: 8px; }
+  .role-option .role-name { color: #d4a574; font-weight: bold; margin-bottom: 4px; }
+  .role-option .role-desc { color: #8b6f47; font-size: 12px; font-style: italic; }
+  button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(145deg, #8b4513, #5c2e0d);
+    color: #e8d9b8;
+    border: 1px solid #d4a574;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+  }
+  button:hover {
+    background: linear-gradient(145deg, #a0521a, #6b3610);
+    box-shadow: 0 5px 20px rgba(212, 165, 116, 0.3);
+  }
+  .alt-link { text-align: center; margin-top: 25px; color: #8b6f47; font-style: italic; }
+  .alt-link a { color: #d4a574; text-decoration: none; }
+  .alt-link a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VINYL<span>room</span></div>
+  <nav>
+    <a href="/main">Главная</a>
+    <a href="/profile">Профиль</a>
+    {% if user %}
+      <a href="/logout">Выйти ({{ user.username }})</a>
+    {% else %}
+      <a href="/login">Войти</a>
+    {% endif %}
+  </nav>
+</header>
+
+<div class="container">
+  <div class="form-box">
+    <h1>Регистрация</h1>
+    <p class="subtitle">— присоединяйтесь к коллекционерам —</p>
+    <form method="post" action="/register" enctype="multipart/form-data" id="regForm">
+      
+      <div class="avatar-upload">
+        <div class="avatar-preview" id="avatarPreview">🎵</div>
+        <label for="avatarInput" class="file-label">📷 Выбрать фото профиля</label>
+        <input type="file" name="avatar" id="avatarInput" accept="image/*">
+      </div>
+
+      <label>Имя пользователя</label>
+      <input type="text" name="username" id="username" required>
+      <label>Email</label>
+      <input type="email" name="mail" id="email" required>
+      <label>Пароль</label>
+      <input type="password" name="password" id="password" required minlength="4">
+      
+      <input type="hidden" name="role" id="roleInput" value="reader">
+      
+      <label>Ваша роль</label>
+      <div class="role-group">
+        <div class="role-option active" data-role="reader">
+          <div class="role-icon">🎵</div>
+          <div class="role-name">Читатель</div>
+          <div class="role-desc">Слушать и коллекционировать</div>
+        </div>
+        <div class="role-option" data-role="admin">
+          <div class="role-icon">🎛</div>
+          <div class="role-name">Админ</div>
+          <div class="role-desc">Управлять каталогом</div>
+        </div>
+      </div>
+      
+      <button type="submit">СОЗДАТЬ АККАУНТ</button>
+    </form>
+    <p class="alt-link">Уже есть аккаунт? <a href="/login">Войти</a></p>
+  </div>
+</div>
+
+<script>
+  const roleInput = document.getElementById('roleInput');
+  document.querySelectorAll('.role-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.role-option').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      roleInput.value = opt.dataset.role;
+    });
+  });
+
+  // Предпросмотр выбранного фото
+  document.getElementById('avatarInput').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById('avatarPreview').innerHTML = `<img src="${ev.target.result}" alt="Аватар">`;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+</script>
+</body>
+</html>

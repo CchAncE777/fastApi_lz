@@ -1,0 +1,139 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Вход — Vinyl Room</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', serif;
+    background: #1a1410;
+    background-image: radial-gradient(circle at 50% 50%, rgba(139, 69, 19, 0.2) 0%, transparent 70%);
+    color: #e8d9b8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: #0f0a07;
+    padding: 20px 50px;
+    border-bottom: 1px solid #3d2817;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo { font-size: 28px; color: #d4a574; letter-spacing: 3px; }
+  .logo span { color: #8b4513; font-style: italic; }
+  nav a { color: #e8d9b8; text-decoration: none; margin-left: 25px; }
+  nav a:hover { color: #d4a574; }
+  .container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .form-box {
+    background: linear-gradient(145deg, #2a1f15, #1a1410);
+    border: 1px solid #3d2817;
+    border-radius: 10px;
+    padding: 50px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  h1 {
+    color: #d4a574;
+    text-align: center;
+    margin-bottom: 10px;
+    font-style: italic;
+    font-size: 32px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #8b6f47;
+    margin-bottom: 30px;
+    font-style: italic;
+  }
+  label {
+    display: block;
+    color: #b89978;
+    margin-bottom: 8px;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  input {
+    width: 100%;
+    padding: 12px 15px;
+    background: #0f0a07;
+    border: 1px solid #3d2817;
+    border-radius: 5px;
+    color: #e8d9b8;
+    font-family: inherit;
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  input:focus { outline: none; border-color: #d4a574; }
+  button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(145deg, #8b4513, #5c2e0d);
+    color: #e8d9b8;
+    border: 1px solid #d4a574;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+  }
+  button:hover {
+    background: linear-gradient(145deg, #a0521a, #6b3610);
+    box-shadow: 0 5px 20px rgba(212, 165, 116, 0.3);
+  }
+  .alt-link { text-align: center; margin-top: 25px; color: #8b6f47; font-style: italic; }
+  .alt-link a { color: #d4a574; text-decoration: none; }
+  .alt-link a:hover { text-decoration: underline; }
+  .message {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-style: italic;
+  }
+  .message.error { background: rgba(139, 32, 32, 0.3); border: 1px solid #8b2020; color: #ffb8b8; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VINYL<span>room</span></div>
+  <nav>
+    <a href="/main">Главная</a>
+    <a href="/profile">Профиль</a>
+    <a href="/register">Регистрация</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="form-box">
+    <h1>Вход</h1>
+    <p class="subtitle">— вернитесь к звуку —</p>
+    
+    {% if error %}
+      <div class="message error">{{ error }}</div>
+    {% endif %}
+    
+    <form method="post" action="/login" id="loginForm">
+      <label>Имя пользователя</label>
+      <input type="text" name="username" id="username" required>
+      <label>Пароль</label>
+      <input type="password" name="password" id="password" required>
+      <button type="submit">ВОЙТИ</button>
+    </form>
+    <p class="alt-link">Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+  </div>
+</div>
+</body>
+</html>

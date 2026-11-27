@@ -1,0 +1,105 @@
+<!-- 404.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>404 — Vinyl Room</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', serif;
+    background: #1a1410;
+    background-image: radial-gradient(circle at 50% 50%, rgba(139, 69, 19, 0.2) 0%, transparent 70%);
+    color: #e8d9b8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+  .vinyl-broken {
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 40px;
+    border-radius: 50%;
+    background: 
+      radial-gradient(circle at center, #1a1410 15%, transparent 16%),
+      radial-gradient(circle at center, #8b4513 16%, transparent 17%),
+      radial-gradient(circle at center, #0a0705 18%, #2a1f15 30%, #1a1410 45%, #2a1f15 60%, #0a0705 75%, #2a1f15 90%);
+    box-shadow: 0 0 60px rgba(139, 0, 0, 0.3), inset 0 0 30px rgba(0,0,0,0.8);
+    position: relative;
+    animation: wobble 3s ease-in-out infinite;
+  }
+  .vinyl-broken::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 30%;
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #8b2020, transparent);
+    transform: rotate(-25deg);
+    box-shadow: 0 0 10px #8b2020;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+  h1 {
+    font-size: 140px;
+    color: #8b2020;
+    font-style: italic;
+    text-shadow: 4px 4px 10px rgba(0,0,0,0.8);
+    margin-bottom: 10px;
+    letter-spacing: 10px;
+  }
+  h2 {
+    font-size: 32px;
+    color: #d4a574;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  p {
+    color: #8b6f47;
+    font-size: 18px;
+    max-width: 500px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+  a {
+    display: inline-block;
+    padding: 14px 40px;
+    background: linear-gradient(145deg, #8b4513, #5c2e0d);
+    color: #e8d9b8;
+    border: 1px solid #d4a574;
+    border-radius: 5px;
+    text-decoration: none;
+    letter-spacing: 3px;
+    font-size: 15px;
+    transition: all 0.3s;
+  }
+  a:hover {
+    background: linear-gradient(145deg, #a0521a, #6b3610);
+    box-shadow: 0 5px 20px rgba(212, 165, 116, 0.3);
+  }
+  .quote {
+    margin-top: 60px;
+    color: #5c4530;
+    font-style: italic;
+    font-size: 14px;
+    max-width: 400px;
+  }
+</style>
+</head>
+<body>
+  <div class="vinyl-broken"></div>
+  <h1>404</h1>
+  <h2>Пластинка пропущена</h2>
+  <p>Похоже, игла проигрывателя попала на пустую дорожку. Эта страница не существует — возможно, она была стёрта временем или просто никогда не была записана.</p>
+  <a href="/main">НА ГЛАВНУЮ</a>
+  <p class="quote">«Иногда тишина говорит громче любой музыки»</p>
+</body>
+</html>
